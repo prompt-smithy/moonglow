@@ -168,6 +168,7 @@ cp "$icon_source" "$iconset_dir/icon_512x512@2x.png"
 iconutil -c icns "$iconset_dir" -o "$app_dir/Contents/Resources/Moonglow.icns"
 
 # Signing the app seals its executable and resources, including the codeless tray-icon bundle.
+xattr -cr "$app_dir"
 sign_app "$app_dir"
 codesign --verify --strict --verbose=2 "$app_dir"
 
